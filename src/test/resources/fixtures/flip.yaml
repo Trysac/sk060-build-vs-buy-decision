@@ -1,0 +1,18 @@
+# Inert sample data, never executed.
+discount_rate: 0
+uncertainty_pct: 5
+options:
+  - name: Alpha
+    kind: build
+    upfront: 1000
+    recurring: 100
+    maintenance: 50
+    exit_cost: 10
+  - name: Beta
+    kind: buy
+    recurring: 400
+    maintenance: 50
+    exit_cost: 10
+  - name: Do nothing
+    kind: do-nothing
+    recurring: 1000

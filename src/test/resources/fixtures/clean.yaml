@@ -1,0 +1,27 @@
+# Inert sample data, never executed.
+discount_rate: 0.10
+uncertainty_pct: 3
+assumptions:
+  - text: Team of three engineers
+    source: Staffing plan 2025
+options:
+  - name: Build
+    kind: build
+    upfront: 100000
+    recurring: 10000
+    maintenance: 20000
+    exit_cost: 30000
+    exit_criteria: Migrate when maintenance exceeds 30000 per year
+    risks:
+      - name: Schedule slip
+        severity: high
+        mitigation: Phased delivery
+  - name: Buy
+    kind: buy
+    upfront: 20000
+    recurring: 60000
+    maintenance: 5000
+    exit_cost: 40000
+  - name: Do nothing
+    kind: do-nothing
+    recurring: 90000

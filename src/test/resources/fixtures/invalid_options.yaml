@@ -1,0 +1,4 @@
+# Inert sample data, never executed.
+options:
+  - name: A
+    kind: cloud

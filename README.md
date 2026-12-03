@@ -1,49 +1,59 @@
 # build-vs-buy-decision
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![CI](https://github.com/Trysac/sk060-build-vs-buy-decision/actions/workflows/ci.yml/badge.svg)](https://github.com/Trysac/sk060-build-vs-buy-decision/actions/workflows/ci.yml)
+Compare build, buy and open-source options with 3-year TCO, risks and exit criteria from an options file, and write a decision memo. Arithmetic is deterministic with stated assumptions.
 
-Compare build, buy and open-source options with 3-year TCO, risks and exit criteria from an options file, and write a decision memo. Arithmetic is deterministic with stated assumptions
-
-## Problem
-
-Describe in two or three sentences the concrete problem this utility solves, who hits it, and what
-they do today without it. Replace this paragraph when the first real feature lands.
+The tool is a Java 21 command line (`bvb`) with no dependencies, no network access and no environment reads. It never executes the analysed code.
 
 ## Install
 
-Maven coordinates `io.github.trysac:build-vs-buy-decision`. Until it is published to Maven Central, build
-it from a release tag with `mvn install`, then declare:
-
-```xml
-<dependency>
-  <groupId>io.github.trysac</groupId>
-  <artifactId>build-vs-buy-decision</artifactId>
-  <version>0.1.0</version>
-</dependency>
+```sh
+mvn -q -DskipTests package
+alias bvb='java -cp target/build-vs-buy-decision-0.1.0.jar io.github.trysac.build_vs_buy_decision.Cli'
 ```
 
-Requires Java 21 or newer. No dependencies outside the standard library.
+The free lite skill in `skill/build-vs-buy-decision/` needs no build: `sh skill/build-vs-buy-decision/scripts/tco.sh options.yaml`.
 
 ## Usage
 
-```java
-import io.github.trysac.build_vs_buy_decision.Text;
-
-// normalize trims surrounding whitespace and lower-cases the text.
-String name = Text.normalize("  Hello World "); // "hello world"
-
-// Blank input is rejected explicitly instead of returning an empty string.
-Text.normalize("   "); // throws BlankInputException ("input is blank")
+```sh
+bvb tco <options.yaml> [--years 3] [--format json|md]
+bvb sensitivity <options.yaml> --var <name> --pct N [--format json|md]
+bvb memo <options.yaml> [--format json|md]
+bvb rules [--format json|md]
 ```
 
-## Documentation
+Example run on the sample file in the test fixtures:
 
-- [Architecture](docs/ARCHITECTURE.md) and [decisions](docs/decisions/)
-- [Testing](docs/TESTING.md) and [security](docs/SECURITY.md)
-- [Project record](docs/PROJECT.md) and [stack](docs/STACK.md)
-- [Changelog](CHANGELOG.md) and [contributing guide](CONTRIBUTING.md)
+```sh
+bvb tco src/test/resources/fixtures/clean.yaml --format md
+```
+
+```text
+# TCO comparison
+
+Years: 3 | Discount rate: 0.10
+
+| Option | Kind | Upfront | Nominal | TCO | Exit cost |
+|---|---|---|---|---|---|
+| Build | build | 100000.00 | 190000.00 | 174605.56 | 30000.00 |
+| Buy | buy | 20000.00 | 215000.00 | 181645.38 | 40000.00 |
+| Do nothing | do-nothing | 0.00 | 270000.00 | 223816.68 | n/a |
+
+Ranking: Build, Buy, Do nothing
+
+No findings.
+```
+
+See `docs/usage.md` for the options file format and `docs/rules.md` for rules SK060-R01 to SK060-R07.
+
+## Exit codes
+
+| Code | Meaning |
+|---|---|
+| 0 | No findings |
+| 1 | One or more findings |
+| 2 | Usage error or invalid input |
 
 ## License
 
-[MIT](LICENSE) (c) 2026 Miguel Gomez
+MIT

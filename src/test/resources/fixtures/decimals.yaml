@@ -1,0 +1,19 @@
+# Inert sample data, never executed.
+discount_rate: 0
+uncertainty_pct: 10
+options:
+  - name: Precise
+    kind: build
+    upfront: 0.1
+    recurring: 0.2
+    maintenance: 0
+    exit_cost: 0
+  - name: Other
+    kind: buy
+    upfront: 1
+    recurring: 1
+    maintenance: 0
+    exit_cost: 0
+  - name: Do nothing
+    kind: do-nothing
+    recurring: 5
