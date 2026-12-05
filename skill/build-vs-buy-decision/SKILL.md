@@ -1,6 +1,8 @@
 ---
 name: build-vs-buy-decision
 description: "Compare build, buy and open-source options with 3-year TCO, risks and exit criteria from an options file, and write a decision memo. Arithmetic is deterministic with stated assumptions. Use when deciding whether to build, buy or adopt open source for a capability."
+metadata:
+  version: "1.0.0"
 ---
 
 # build-vs-buy-decision (lite)
@@ -16,6 +18,14 @@ Helps a team replace a long meeting with numbers: a 3-year TCO per option, risks
 - An `options.yaml` file is present.
 
 Not in scope: fetching vendor prices, negotiation and contract analysis. Use it on your own data only.
+
+## When NOT to use
+
+- Options with no cost data at all: the TCO arithmetic needs an options file with numbers; gather quotes first.
+- Assessing an existing codebase you would inherit: use technical-due-diligence.
+- Pricing a product you sell: use saas-pricing-unit-economics.
+- Vendor contract or legal review: the memo covers cost, risk and exit criteria, not contract terms.
+- A design review of the chosen build: use design-doc-rfc-review.
 
 ## Agent flow
 
