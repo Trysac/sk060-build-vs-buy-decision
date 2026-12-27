@@ -31,7 +31,7 @@ OSV-Scanner over `pom.xml`. It stops at the first failure.
 | `docs/` | Architecture, decisions (ADRs), testing, security, project record, stack. |
 | `fabrica.json` | Install and check commands used by the factory and local validation. |
 | `docs-manifest.json` | Documentation files the docs gate requires. |
-| `.github/` | Dependabot configuration (no GitHub Actions; validated locally). |
+| `.github/` | CI wrapper. |
 
 ## Conventions
 
